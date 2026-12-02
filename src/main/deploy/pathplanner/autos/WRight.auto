@@ -1,0 +1,31 @@
+{
+  "version": "2025.0",
+  "command": {
+    "type": "sequential",
+    "data": {
+      "commands": [
+        {
+          "type": "path",
+          "data": {
+            "pathName": "WRightStart"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "WRightEnd"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "WRightWiggle"
+          }
+        }
+      ]
+    }
+  },
+  "resetOdom": true,
+  "folder": null,
+  "choreoAuto": false
+}

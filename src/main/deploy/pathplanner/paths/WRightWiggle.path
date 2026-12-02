@@ -1,0 +1,98 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 2.4236746987951805,
+        "y": 2.3084216867469887
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 2.1395542168674693,
+        "y": 3.8164457831325302
+      },
+      "isLocked": false,
+      "linkedName": "Wrightend"
+    },
+    {
+      "anchor": {
+        "x": 2.4236746987951805,
+        "y": 2.3084216867469887
+      },
+      "prevControl": {
+        "x": 2.369036144572046,
+        "y": 1.084518072282492
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "Wrightend"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.20165975103735034,
+      "rotationDegrees": 178.36849347230805
+    },
+    {
+      "waypointRelativePos": 0.40248962655602133,
+      "rotationDegrees": -176.90305262608194
+    },
+    {
+      "waypointRelativePos": 0.6016597510373368,
+      "rotationDegrees": -177.61443261687188
+    },
+    {
+      "waypointRelativePos": 0.7975103734439772,
+      "rotationDegrees": -164.5395407196962
+    },
+    {
+      "waypointRelativePos": 0.9385892116182503,
+      "rotationDegrees": -176.52729638440786
+    }
+  ],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [
+    {
+      "name": "ShootDaBest",
+      "waypointRelativePos": 0,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "ShootDaBest"
+        }
+      }
+    },
+    {
+      "name": "ShootWiggleKill",
+      "waypointRelativePos": 1.0,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "ShootWiggleKill"
+        }
+      }
+    }
+  ],
+  "globalConstraints": {
+    "maxVelocity": 3.0,
+    "maxAcceleration": 3.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": -176.3477772196937
+  },
+  "reversed": false,
+  "folder": "Right",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": -176.3477772196937
+  },
+  "useDefaultConstraints": true
+}

@@ -4,12 +4,16 @@
 
 package frc.robot;
 
-import static edu.wpi.first.units.Units.*;
+import static edu.wpi.first.units.Units.MetersPerSecond;
+import static edu.wpi.first.units.Units.RadiansPerSecond;
+import static edu.wpi.first.units.Units.RotationsPerSecond;
 
 import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
 import com.ctre.phoenix6.swerve.SwerveRequest;
 import com.pathplanner.lib.auto.AutoBuilder;
+import com.pathplanner.lib.auto.NamedCommands;
 import com.pathplanner.lib.commands.FollowPathCommand;
+
 import edu.wpi.first.epilogue.Logged;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -25,12 +29,15 @@ import frc.robot.commands.changeSetpoint;
 // import frc.robot.commands.changeSetpoint;
 import frc.robot.commands.elevatorDown;
 import frc.robot.commands.elevatorUp;
+import frc.robot.commands.manualToggly;
+import frc.robot.commands.runBallIndexBack;
 import frc.robot.commands.runBallLoader;
 import frc.robot.commands.runBallShooter;
+import frc.robot.commands.auton.ShootDaBest;
+import frc.robot.commands.auton.ShootWiggleKill;
 // import frc.robot.commands.manualToggly;
 import frc.robot.commands.travelToSetpoint;
 import frc.robot.generated.TunerConstants;
-import frc.robot.subsystems.BallIndex;
 import frc.robot.subsystems.BallLoader;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
 import frc.robot.subsystems.ElevatorSubsystem;
@@ -42,7 +49,6 @@ public class RobotContainer {
   private static Loader m_Loader;
   private static ElevatorSubsystem m_elevator;
   private static BallLoader m_BallLoader;
-  private static BallIndex m_BallIndexer;
   private static Shooter m_ShootBall;
 
   private double shootSpeed = Constants.Shooter.defaultShooterSpeed;
@@ -74,10 +80,12 @@ public class RobotContainer {
   public RobotContainer() {
     m_elevator = new ElevatorSubsystem();
     m_Loader = new Loader();
-    m_BallIndexer = new BallIndex();
     m_ShootBall = new Shooter(() -> shootSpeed);
     m_BallLoader = new BallLoader();
 
+
+    NamedCommands.registerCommand("ShootDaBest", new ShootDaBest(m_ShootBall));
+    NamedCommands.registerCommand("ShootWiggleKill", new ShootWiggleKill(m_ShootBall));
     // drivetrain.
     autoChooser = AutoBuilder.buildAutoChooser("Tests");
     SmartDashboard.putData("Auto Chooser", autoChooser);
@@ -92,12 +100,13 @@ public class RobotContainer {
   private void configureBindings() {
     driverController
         .rightBumper()
-        .whileTrue(new runBallLoader(m_BallLoader, Constants.Shooter.loaderSpeed));
+        .whileTrue(new runBallLoader(m_BallLoader, -Constants.Shooter.loaderSpeed));
     driverController
         .leftBumper()
         .whileTrue(
-            new runBallLoader(m_BallLoader, -Constants.Shooter.loaderOutSpeed)); // outtake balls
-    operatorController.rightBumper().whileTrue(new runBallShooter(m_ShootBall));
+            new runBallLoader(m_BallLoader, Constants.Shooter.loaderOutSpeed)); // outtake balls
+    operatorController.rightBumper().whileTrue(new runBallIndexBack(m_ShootBall));
+    operatorController.rightTrigger().whileTrue(new runBallShooter(m_ShootBall));
     // operatorController.povUp().onTrue(new changeShootSpeed(m_ShootBall, 0.1));
     // operatorController.povDown().onTrue(new changeShootSpeed(m_ShootBall, -0.1));
     operatorController
@@ -127,8 +136,8 @@ public class RobotContainer {
 
     // elevator
     m_elevator.setDefaultCommand(new travelToSetpoint(m_elevator));
-    operatorController.leftTrigger().whileTrue(new elevatorDown(m_elevator, -.25));
-    operatorController.rightTrigger().whileTrue(new elevatorUp(m_elevator, .25));
+    operatorController.leftBumper().whileTrue(new elevatorDown(m_elevator, -.25));
+    operatorController.leftTrigger().whileTrue(new elevatorUp(m_elevator, .25));
     //  driverController.x().onTrue(new changeSetpoint(m_elevator, 0));
     //  driverController.povUp().onTrue(new changeSetpoint(m_elevator, 1));
     //  driverController.povRight().onTrue(new changeSetpoint(m_elevator, 2));
@@ -169,13 +178,16 @@ public class RobotContainer {
     driverController.back().onTrue(drivetrain.runOnce(drivetrain::seedFieldCentric));
 
     // setpoints
-    operatorController.b().onTrue(new changeSetpoint(m_elevator, 2)); // to top
+    operatorController.a().onTrue(new changeSetpoint(m_elevator, 2)); // to top
     operatorController
         .x()
-        .onTrue(new changeSetpoint(m_elevator, 1)); // to middle, might need to change number
+        .onTrue(new changeSetpoint(m_elevator, 1)); // to middle, might need to change number  //bleh *****************
     operatorController
         .y()
         .onTrue(new changeSetpoint(m_elevator, 0)); // to bottom, might need to change number
+    operatorController
+        .b()
+        .onTrue(new manualToggly(m_elevator));
 
     drivetrain.registerTelemetry(logger::telemeterize);
   }

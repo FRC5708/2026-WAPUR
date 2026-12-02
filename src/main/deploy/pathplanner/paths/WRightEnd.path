@@ -1,0 +1,71 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 2.4236746987951805,
+        "y": 0.45071084337349476
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 2.4236746987897284,
+        "y": 2.330277108429682
+      },
+      "isLocked": false,
+      "linkedName": "Wforwardright"
+    },
+    {
+      "anchor": {
+        "x": 2.4236746987951805,
+        "y": 2.3084216867469887
+      },
+      "prevControl": {
+        "x": 2.4236746987951805,
+        "y": 0.45071084337349454
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "Wrightend"
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.5817427385892104,
+      "rotationDegrees": 0.0
+    }
+  ],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [
+    {
+      "name": "ShootDaBest",
+      "waypointRelativePos": 0.9240694789081888,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "ShootDaBest"
+        }
+      }
+    }
+  ],
+  "globalConstraints": {
+    "maxVelocity": 3.0,
+    "maxAcceleration": 3.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": -176.3477772196937
+  },
+  "reversed": false,
+  "folder": "Right",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "useDefaultConstraints": true
+}

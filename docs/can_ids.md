@@ -1,4 +1,5 @@
 gyro 10 (pigeon)
+distance sensor 11 (CANrange)
 
 front left drive 2 (kraken)
 front left steer 1 (kraken)

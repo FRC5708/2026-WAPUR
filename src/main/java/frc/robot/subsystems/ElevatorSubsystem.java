@@ -25,9 +25,9 @@ public class ElevatorSubsystem extends SubsystemBase {
   // private RelativeEncoder encoder1 = elevatorMotor1.getEncoder();
   // private RelativeEncoder encoder2 = elevatorMotor2.getEncoder();
   private static final double ramprate = .04;
-  private final CANrange heightSensor = new CANrange(0);
+  private final CANrange heightSensor = new CANrange(11);
 
-  private PIDController m_pid = new PIDController(0.25, 0, 0.01);
+  private PIDController m_pid = new PIDController(1.25, 0.05, 0.0);
 
   private double targetPos = 0.0;
   private boolean manualMode;
@@ -36,13 +36,14 @@ public class ElevatorSubsystem extends SubsystemBase {
   // private double driveSpeed = 0.5;
 
   DigitalInput upperBound = new DigitalInput(1);
+  DigitalInput lowerBound = new DigitalInput(0);
 
   public ElevatorSubsystem() {
     i = 0;
     m_pid.setTolerance(0.3);
     // resetEncoder();
     elevatorStop();
-    manualMode = true;
+    manualMode = false;
   }
 
   @Override
@@ -51,7 +52,7 @@ public class ElevatorSubsystem extends SubsystemBase {
   }
 
   private void setSpeed(double speed) {
-    System.out.println("Setting speed");
+    // System.out.println("Setting speed");
     // Ramp logic, can't change speed by more .05 or 5% power per tick
     double currentSpeed = elevatorMotor1.get();
     double speedDifference = speed - currentSpeed;
@@ -68,7 +69,21 @@ public class ElevatorSubsystem extends SubsystemBase {
     } else if (speed < -.4) {
       speed = -.4;
     }
-    System.out.println(speed);
+
+    // limits, cant go up if its touching the upper limit switch, can't go down if its touching
+    // lower limit switch.
+    // if (upperBound.get()) {
+    //   if (speed < 0) {
+    //     speed = 0;
+    //   }
+    // }
+    // System.out.println(lowerBound.get() ? "true" : "false");
+    if (lowerBound.get()) {
+      if (speed > 0) {
+        speed = 0;
+      }
+    }
+
     // This is how we set the speed after the Ramp & Clamp logic
     elevatorMotor1.set(speed);
     elevatorMotor2.set(-speed);
@@ -78,7 +93,7 @@ public class ElevatorSubsystem extends SubsystemBase {
     if (manualMode) {
       if (!coralBlockingElevator()) {
         // if (!upperBound.get()) {// if not touching upper bound
-        System.out.println("elevator down");
+        // System.out.println("elevator down");
         setSpeed(speed);
         // }
       } else {
@@ -111,7 +126,7 @@ public class ElevatorSubsystem extends SubsystemBase {
   public void elevatorDown(double speed) {
     if (manualMode) {
       if (!coralBlockingElevator()) {
-        System.out.println("elevator down");
+        // System.out.println("elevator down");
         setSpeed(speed);
       } else {
         System.out.println("Elevator Blocked By Coral");
@@ -190,9 +205,9 @@ public class ElevatorSubsystem extends SubsystemBase {
     if (!manualMode) {
       System.out.println("in non manual mode");
       if (!coralBlockingElevator) {
-        if (!upperBound.get()) { // not touching upper bound
-          setSpeed(speed);
-        }
+        // if (!upperBound.get()) { // not touching upper bound
+        setSpeed(-speed);
+        // }
       }
     } else {
       // elevatorHold();

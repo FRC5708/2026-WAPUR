@@ -2,24 +2,22 @@
 // Open Source Software; you can modify and/or share it under the terms of
 // the WPILib BSD license file in the root directory of this project.
 
-package frc.robot.commands;
+package frc.robot.commands.auton;
 
 import edu.wpi.first.wpilibj2.command.Command;
-import frc.robot.Constants;
-import frc.robot.subsystems.BallIndex;
+import frc.robot.subsystems.Shooter;
 
-/* You should consider using the more terse Command factories API instead https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html#defining-commands */
-public class runBallIndex extends Command {
-  private final BallIndex b_indexer;
-  private final double speed;
+public class ShootWiggleKill extends Command {
+  private final Shooter m_shooter;
 
+  // private final double speed;
   /** Creates a new runBallLoader. */
-  public runBallIndex(BallIndex BallIndex, boolean isOutake) {
-    b_indexer = BallIndex;
-    speed = isOutake ? Constants.Shooter.inIndexSpeed : -Constants.Shooter.outIndexSpeed;
+  public ShootWiggleKill(Shooter shooter) {
+    m_shooter = shooter;
+    // speed = isOutake ? Constants.outtakeSpeed : -Constants.intakeSpeed;
     // Use addRequirements() here to declare subsystem dependencies.
 
-    addRequirements(b_indexer);
+    addRequirements(m_shooter);
   }
 
   // Called when the command is initially scheduled.
@@ -29,13 +27,13 @@ public class runBallIndex extends Command {
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
-    b_indexer.run(speed);
+    m_shooter.run(false);
   }
 
   // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
-    b_indexer.run(0);
+    m_shooter.run(true);
   }
 
   // Returns true when the command should end.
