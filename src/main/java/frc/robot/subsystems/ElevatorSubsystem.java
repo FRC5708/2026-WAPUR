@@ -4,6 +4,8 @@
 
 package frc.robot.subsystems;
 
+import java.util.function.IntSupplier;
+
 import com.ctre.phoenix6.hardware.CANrange;
 // import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.hardware.TalonFXS;
@@ -32,6 +34,7 @@ public class ElevatorSubsystem extends SubsystemBase {
   private double targetPos = 0.0;
   private boolean manualMode;
   private int i = 0;
+  private IntSupplier supplier;
   // private int desiredPoint = 0;
   // private double driveSpeed = 0.5;
 
@@ -39,6 +42,14 @@ public class ElevatorSubsystem extends SubsystemBase {
   DigitalInput lowerBound = new DigitalInput(0);
 
   public ElevatorSubsystem() {
+    i = 0;
+    m_pid.setTolerance(0.3);
+    // resetEncoder();
+    elevatorStop();
+    manualMode = false;
+  }
+  public ElevatorSubsystem(IntSupplier supplier) {
+    this.supplier = supplier;
     i = 0;
     m_pid.setTolerance(0.3);
     // resetEncoder();
@@ -193,7 +204,29 @@ public class ElevatorSubsystem extends SubsystemBase {
   //   return encoder2.getPosition();
   // }
 
+  public void updateSetpoint(int setpoint) {
+    switch (setpoint) {
+      case 1:
+        this.moveToL1();
+        break;
+      case 2:
+        this.moveToL2();
+        break;
+      case 3:
+        this.moveToL3();
+        break;
+      case 4:
+        this.moveToL4();
+        break;
+      default:
+        this.moveToL0();
+        break;
+    }
+  }
+
   public void travelToSetpoint() {
+    updateSetpoint(supplier.getAsInt());
+
     i += 1;
     boolean coralBlockingElevator = coralBlockingElevator();
     double speed = m_pid.calculate(getPosition(), targetPos);

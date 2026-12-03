@@ -50,6 +50,7 @@ public class RobotContainer {
   private static ElevatorSubsystem m_elevator;
   private static BallLoader m_BallLoader;
   private static Shooter m_ShootBall;
+  private int elevatorLevel = 0;
 
   private double shootSpeed = Constants.Shooter.defaultShooterSpeed;
   private double MaxSpeed =
@@ -78,7 +79,7 @@ public class RobotContainer {
   private final SendableChooser<Command> autoChooser;
 
   public RobotContainer() {
-    m_elevator = new ElevatorSubsystem();
+    m_elevator = new ElevatorSubsystem(() -> elevatorLevel);
     m_Loader = new Loader();
     m_ShootBall = new Shooter(() -> shootSpeed);
     m_BallLoader = new BallLoader();
@@ -114,8 +115,8 @@ public class RobotContainer {
         .onTrue(
             Commands.runOnce(
                 () -> {
-                  shootSpeed += 0.1;
-                  if (shootSpeed > 1.0) {
+                  shootSpeed += 0.2;
+                  if (shootSpeed > 1.8) {
                     shootSpeed = 1;
                   }
                 }));
@@ -125,7 +126,7 @@ public class RobotContainer {
             Commands.runOnce(
                 () -> {
                   shootSpeed -= 0.1;
-                  if (shootSpeed < 0.0) {
+                  if (shootSpeed < 0.2) {
                     shootSpeed = 0;
                   }
                 }));
@@ -178,16 +179,41 @@ public class RobotContainer {
     driverController.back().onTrue(drivetrain.runOnce(drivetrain::seedFieldCentric));
 
     // setpoints
-    operatorController.a().onTrue(new changeSetpoint(m_elevator, 2)); // to top
-    operatorController
-        .x()
-        .onTrue(new changeSetpoint(m_elevator, 1)); // to middle, might need to change number  //bleh *****************
-    operatorController
-        .y()
-        .onTrue(new changeSetpoint(m_elevator, 0)); // to bottom, might need to change number
-    operatorController
-        .b()
-        .onTrue(new manualToggly(m_elevator));
+    operatorController.a().onTrue(
+        Commands.runOnce(
+            () -> {
+                elevatorLevel = 0;
+            })
+    );
+    operatorController.x().onTrue(
+        Commands.runOnce(
+            () -> {
+                elevatorLevel--;
+                if (elevatorLevel < 0) {
+                    elevatorLevel = 0;
+                }
+            })
+    );
+    operatorController.y().onTrue(
+        Commands.runOnce(
+            () -> {
+                elevatorLevel++;
+
+                if (elevatorLevel > 4) {
+                    elevatorLevel = 4;
+                }
+            })
+    );
+    // operatorController.a().onTrue(new changeSetpoint(m_elevator, 2)); // to top
+    // operatorController
+    //     .x()
+    //     .onTrue(new changeSetpoint(m_elevator, 1)); // to middle, might need to change number  //bleh *****************
+    // operatorController
+    //     .y()
+    //     .onTrue(new changeSetpoint(m_elevator, 0)); // to bottom, might need to change number
+    // operatorController
+    //     .b()
+    //     .onTrue(new manualToggly(m_elevator));
 
     drivetrain.registerTelemetry(logger::telemeterize);
   }

@@ -9,7 +9,8 @@ import frc.robot.subsystems.Shooter;
 
 public class ShootDaBest extends Command {
   private final Shooter m_shooter;
-
+  private final double speed = 0.8;
+  
   // private final double speed;
   /** Creates a new runBallLoader. */
   public ShootDaBest(Shooter shooter) {
@@ -27,7 +28,8 @@ public class ShootDaBest extends Command {
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
-    m_shooter.run(false);
+    // m_shooter.run(false);
+    m_shooter.runCustomSpeed(speed);
   }
 
   // Called once the command ends or is interrupted.

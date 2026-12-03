@@ -9,6 +9,7 @@ import frc.robot.subsystems.Shooter;
 
 public class ShootWiggleKill extends Command {
   private final Shooter m_shooter;
+  private final double speed = 0;
 
   // private final double speed;
   /** Creates a new runBallLoader. */
@@ -27,18 +28,19 @@ public class ShootWiggleKill extends Command {
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
-    m_shooter.run(false);
+    m_shooter.runCustomSpeed(speed);
   }
 
   // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
-    m_shooter.run(true);
+    //m_shooter.run(true);
+    m_shooter.runCustomSpeed(speed);
   }
 
   // Returns true when the command should end.
   @Override
   public boolean isFinished() {
-    return false;
+    return true;
   }
 }

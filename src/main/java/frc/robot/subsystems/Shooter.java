@@ -49,6 +49,23 @@ public class Shooter extends SubsystemBase {
     }
   }
 
+  public void runCustomSpeed(double speed) {
+    shooter.set(speedSupplier.getAsDouble());
+
+    if (shouldIndex) {
+      indexer.set(Constants.Shooter.inIndexSpeed);
+    } else {
+      time++;
+      if (time >= timeToWait) {
+        shouldIndex = true;
+      }
+    }
+
+    if (speed == 0d) {
+      time = 0;
+    }
+  }
+
   public void runIndex(boolean stop) {
     if (stop) {
       indexer.set(0);
