@@ -35,7 +35,7 @@ public class ShootDaBest extends Command {
   // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
-    m_shooter.runCustomSpeed(0);
+    m_shooter.runCustomSpeed(shootspeed);
   }
 
   // Returns true when the command should end.

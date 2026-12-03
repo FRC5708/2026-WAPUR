@@ -50,7 +50,7 @@ public class Shooter extends SubsystemBase {
   }
 
   public void runCustomSpeed(double speed) {
-    shooter.set(speedSupplier.getAsDouble());
+    shooter.set(speed);
 
     if (shouldIndex) {
       indexer.set(Constants.Shooter.inIndexSpeed);
