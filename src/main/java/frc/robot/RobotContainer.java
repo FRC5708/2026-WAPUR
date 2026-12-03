@@ -34,7 +34,7 @@ import frc.robot.commands.runBallIndexBack;
 import frc.robot.commands.runBallLoader;
 import frc.robot.commands.runBallShooter;
 import frc.robot.commands.auton.ShootDaBest;
-import frc.robot.commands.auton.ShootWiggleKill;
+//import frc.robot.commands.auton.ShootWiggleKill;
 // import frc.robot.commands.manualToggly;
 import frc.robot.commands.travelToSetpoint;
 import frc.robot.generated.TunerConstants;
@@ -85,8 +85,8 @@ public class RobotContainer {
     m_BallLoader = new BallLoader();
 
 
-    NamedCommands.registerCommand("ShootDaBest", new ShootDaBest(m_ShootBall));
-    NamedCommands.registerCommand("ShootWiggleKill", new ShootWiggleKill(m_ShootBall));
+    NamedCommands.registerCommand("ShootDaBest", new ShootDaBest(m_ShootBall, 0.8));
+    NamedCommands.registerCommand("ShootWiggleKill", new ShootDaBest(m_ShootBall, 0));
     // drivetrain.
     autoChooser = AutoBuilder.buildAutoChooser("Tests");
     SmartDashboard.putData("Auto Chooser", autoChooser);

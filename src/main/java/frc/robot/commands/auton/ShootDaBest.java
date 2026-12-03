@@ -9,12 +9,12 @@ import frc.robot.subsystems.Shooter;
 
 public class ShootDaBest extends Command {
   private final Shooter m_shooter;
-  private final double speed = 0.8;
-  
-  // private final double speed;
+  private final double shootspeed;
+      // private final double speed;
   /** Creates a new runBallLoader. */
-  public ShootDaBest(Shooter shooter) {
+  public ShootDaBest(Shooter shooter, double speed) {
     m_shooter = shooter;
+    shootspeed = speed;
     // speed = isOutake ? Constants.outtakeSpeed : -Constants.intakeSpeed;
     // Use addRequirements() here to declare subsystem dependencies.
 
@@ -29,12 +29,13 @@ public class ShootDaBest extends Command {
   @Override
   public void execute() {
     // m_shooter.run(false);
-    m_shooter.runCustomSpeed(speed);
+    m_shooter.runCustomSpeed(shootspeed);
   }
 
   // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
+    m_shooter.runCustomSpeed(0);
   }
 
   // Returns true when the command should end.
