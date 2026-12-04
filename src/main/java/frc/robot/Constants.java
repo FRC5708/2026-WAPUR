@@ -35,8 +35,8 @@ public final class Constants {
     public static final double defaultShooterSpeed = 0.6;
   }
 
-  public static final double intakeSpeed = 0.5;
-  public static final double outtakeSpeed = 0.5;
+  public static final double intakeSpeed = 0.7;
+  public static final double outtakeSpeed = 0.7;
 
   public class Elevator {
     public static final int elevatorMotorID1 = 31;

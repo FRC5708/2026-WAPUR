@@ -29,7 +29,7 @@ public class ElevatorSubsystem extends SubsystemBase {
   private static final double ramprate = .04;
   private final CANrange heightSensor = new CANrange(11);
 
-  private PIDController m_pid = new PIDController(1.25, 0.05, 0.0);
+  private PIDController m_pid = new PIDController(1.5, 0.05, 0.0);
 
   private double targetPos = 0.0;
   private boolean manualMode;

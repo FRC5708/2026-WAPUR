@@ -21,12 +21,6 @@
           "data": {
             "pathName": "WLeftWiggle"
           }
-        },
-        {
-          "type": "race",
-          "data": {
-            "commands": []
-          }
         }
       ]
     }

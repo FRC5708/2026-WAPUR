@@ -3,51 +3,51 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 1.9209999999999998,
+        "x": 3.5383012048192777,
         "y": 4.00221686746988
       },
       "prevControl": null,
       "nextControl": {
-        "x": 1.8882168674698794,
+        "x": 3.5055180722891572,
         "y": 5.41189156626506
       },
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "Wmidshoot"
     },
     {
       "anchor": {
-        "x": 1.9209999999999998,
+        "x": 3.5383012048192777,
         "y": 4.00221686746988
       },
       "prevControl": {
-        "x": 1.6587349397590363,
+        "x": 3.276036144578314,
         "y": 2.4286265060240964
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "Wmidshoot"
     }
   ],
   "rotationTargets": [
     {
       "waypointRelativePos": 0.19834024896265226,
-      "rotationDegrees": 176.48133072376444
+      "rotationDegrees": 2.379514654919017
     },
     {
       "waypointRelativePos": 0.3975103734439776,
-      "rotationDegrees": 179.69609709866313
+      "rotationDegrees": -7.192103946462273
     },
     {
       "waypointRelativePos": 0.5983402489626488,
-      "rotationDegrees": -175.37853286408546
+      "rotationDegrees": -2.7864787351493887
     },
     {
       "waypointRelativePos": 0.797510373443976,
-      "rotationDegrees": -176.5897983628081
+      "rotationDegrees": 6.058881943463428
     },
     {
       "waypointRelativePos": 0.9253112033195005,
-      "rotationDegrees": 173.1827537484747
+      "rotationDegrees": 5.698748892871182
     }
   ],
   "constraintZones": [],
@@ -86,13 +86,13 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 180.0
+    "rotation": 1.145762838174931
   },
   "reversed": false,
   "folder": "Mid",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 178.45184230102208
+    "rotation": 1.145762838174931
   },
   "useDefaultConstraints": true
 }

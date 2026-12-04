@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 2.4236746987951805,
-        "y": 2.3084216867469887
+        "x": 3.6585060240963854,
+        "y": 3.3684096385542173
       },
       "prevControl": null,
       "nextControl": {
-        "x": 2.1395542168674693,
-        "y": 3.8164457831325302
+        "x": 3.3743855421686737,
+        "y": 4.8764337349397575
       },
       "isLocked": false,
       "linkedName": "Wrightend"
     },
     {
       "anchor": {
-        "x": 2.4236746987951805,
-        "y": 2.3084216867469887
+        "x": 3.6585060240963854,
+        "y": 3.3684096385542173
       },
       "prevControl": {
-        "x": 2.369036144572046,
-        "y": 1.084518072282492
+        "x": 3.6038674698732516,
+        "y": 2.1445060240897207
       },
       "nextControl": null,
       "isLocked": false,
@@ -31,23 +31,23 @@
   "rotationTargets": [
     {
       "waypointRelativePos": 0.20165975103735034,
-      "rotationDegrees": 178.36849347230805
+      "rotationDegrees": 5.126780567472157
     },
     {
       "waypointRelativePos": 0.40248962655602133,
-      "rotationDegrees": -176.90305262608194
+      "rotationDegrees": 6.863578953425559
     },
     {
       "waypointRelativePos": 0.6016597510373368,
-      "rotationDegrees": -177.61443261687188
+      "rotationDegrees": 1.8824346563951715
     },
     {
       "waypointRelativePos": 0.7975103734439772,
-      "rotationDegrees": -164.5395407196962
+      "rotationDegrees": 11.928910757203585
     },
     {
-      "waypointRelativePos": 0.9385892116182503,
-      "rotationDegrees": -176.52729638440786
+      "waypointRelativePos": 0.9518672199170092,
+      "rotationDegrees": 4.439504661848654
     }
   ],
   "constraintZones": [],
@@ -86,13 +86,13 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": -176.3477772196937
+    "rotation": 1.684684317896208
   },
   "reversed": false,
   "folder": "Right",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": -176.3477772196937
+    "rotation": 1.684684317896208
   },
   "useDefaultConstraints": true
 }
