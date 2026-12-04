@@ -53,15 +53,16 @@ public final class Constants {
     // public static final double ticksToL3 = 49.7;
     // public static final double ticksToL4 = 61.3; // added 3
 
-    // TODO all of these need to be set
+    // TODO all of these need to be tuned
     public static final Distance L1 = Distance.ofRelativeUnits((16 * (0.0254)), Units.Meter);
     public static final Distance L2 = Distance.ofRelativeUnits((31 * (0.0254)), Units.Meter);
     public static final Distance L3 = Distance.ofRelativeUnits((46 * (0.0254)), Units.Meter);
-    public static final Distance L4 = Distance.ofRelativeUnits(((46+15) * (0.0254)), Units.Meter);
+    public static final Distance L4 = Distance.ofRelativeUnits(((60) * (0.0254)), Units.Meter);
     public static final Distance lowest =
-        Distance.ofRelativeUnits(0.06, Units.Meter); // should be lowest elevator can go
+        Distance.ofRelativeUnits(0.03, Units.Meter); // should be lowest elevator can go
     public static final Distance highest =
-        Distance.ofRelativeUnits(((46+15) * (0.0254)), Units.Meter); // should be highest elevator can go
+        Distance.ofRelativeUnits(
+            ((60) * (0.0254)), Units.Meter); // should be highest elevator can go
 
     public static final Distance distanceSensorHeight = Distance.ofRelativeUnits(0.0, Units.Meter);
 

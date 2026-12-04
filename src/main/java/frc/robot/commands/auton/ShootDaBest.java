@@ -10,7 +10,8 @@ import frc.robot.subsystems.Shooter;
 public class ShootDaBest extends Command {
   private final Shooter m_shooter;
   private final double shootspeed;
-      // private final double speed;
+
+  // private final double speed;
   /** Creates a new runBallLoader. */
   public ShootDaBest(Shooter shooter, double speed) {
     m_shooter = shooter;

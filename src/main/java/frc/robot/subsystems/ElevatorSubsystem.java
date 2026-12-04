@@ -4,8 +4,6 @@
 
 package frc.robot.subsystems;
 
-import java.util.function.IntSupplier;
-
 import com.ctre.phoenix6.hardware.CANrange;
 // import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.hardware.TalonFXS;
@@ -19,6 +17,7 @@ import edu.wpi.first.wpilibj.DigitalInput;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
+import java.util.function.IntSupplier;
 
 @Logged
 public class ElevatorSubsystem extends SubsystemBase {
@@ -48,6 +47,7 @@ public class ElevatorSubsystem extends SubsystemBase {
     elevatorStop();
     manualMode = false;
   }
+
   public ElevatorSubsystem(IntSupplier supplier) {
     this.supplier = supplier;
     i = 0;
@@ -91,6 +91,11 @@ public class ElevatorSubsystem extends SubsystemBase {
     // System.out.println(lowerBound.get() ? "true" : "false");
     if (lowerBound.get()) {
       if (speed > 0) {
+        speed = 0;
+      }
+    }
+    if (getPosition() > Constants.Elevator.highest.in(Units.Meter)) {
+      if (speed < 0) {
         speed = 0;
       }
     }

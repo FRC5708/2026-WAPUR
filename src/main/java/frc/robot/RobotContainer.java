@@ -4,7 +4,6 @@
 
 package frc.robot;
 
-import static edu.wpi.first.units.Units.Meter;
 import static edu.wpi.first.units.Units.MetersPerSecond;
 import static edu.wpi.first.units.Units.RadiansPerSecond;
 import static edu.wpi.first.units.Units.RotationsPerSecond;
@@ -14,9 +13,7 @@ import com.ctre.phoenix6.swerve.SwerveRequest;
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
 import com.pathplanner.lib.commands.FollowPathCommand;
-
 import edu.wpi.first.epilogue.Logged;
-import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -26,18 +23,17 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
 import frc.robot.commands.CreepMode;
 import frc.robot.commands.Intake;
-import frc.robot.commands.changeSetpoint;
 // import frc.robot.commands.ZeroEncoders;
 // import frc.robot.commands.changeSetpoint;
+import frc.robot.commands.auton.ShootDaBest;
+// import frc.robot.commands.auton.ShootWiggleKill;
+// import frc.robot.commands.manualToggly;
 import frc.robot.commands.elevatorDown;
 import frc.robot.commands.elevatorUp;
 import frc.robot.commands.manualToggly;
 import frc.robot.commands.runBallIndexBack;
 import frc.robot.commands.runBallLoader;
 import frc.robot.commands.runBallShooter;
-import frc.robot.commands.auton.ShootDaBest;
-//import frc.robot.commands.auton.ShootWiggleKill;
-// import frc.robot.commands.manualToggly;
 import frc.robot.commands.travelToSetpoint;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.BallLoader;
@@ -55,18 +51,18 @@ public class RobotContainer {
   private int elevatorLevel = 0;
 
   private double shootSpeed = Constants.Shooter.defaultShooterSpeed;
-  private double MaxSpeed =
-    MetersPerSecond.of(5.0).in(MetersPerSecond);
-    //   1.0 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top speed
+  private double MaxSpeed = MetersPerSecond.of(5.0).in(MetersPerSecond);
+  //   1.0 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top
+  // speed
   private double MaxAngularRate =
       RotationsPerSecond.of(0.75)
           .in(RadiansPerSecond); // 3/4 of a rotation per second max angular velocity
-//daph sucks ruby is the best
+  // daph sucks ruby is the best
   /* Setting up bindings for necessary control of the swerve drive platform */
   private final SwerveRequest.FieldCentric drive =
       new SwerveRequest.FieldCentric()
           .withDeadband(MaxSpeed * 0.01)
-          .withRotationalDeadband(MaxAngularRate * 0.01) // Add a 10% deadband
+          .withRotationalDeadband(MaxAngularRate * 0.01) // Add a 1% deadband
           .withDriveRequestType(
               DriveRequestType.OpenLoopVoltage); // Use open-loop control for drive motors
   // private final SwerveRequest.SwerveDriveBrake brake = new SwerveRequest.SwerveDriveBrake();
@@ -87,13 +83,12 @@ public class RobotContainer {
     m_ShootBall = new Shooter(() -> shootSpeed);
     m_BallLoader = new BallLoader();
 
-
     NamedCommands.registerCommand("ShootDaBest", new ShootDaBest(m_ShootBall, 0.8));
     NamedCommands.registerCommand("ShootWiggleKill", new ShootDaBest(m_ShootBall, 0));
     // drivetrain.
     autoChooser = AutoBuilder.buildAutoChooser("Tests");
     SmartDashboard.putData("Auto Chooser", autoChooser);
-
+    SmartDashboard.putNumber("Pickleball Speed", shootSpeed * 100);
     configureBindings();
 
     // Warmup PathPlanner to avoid Java pauses     comment was copied from example code for
@@ -128,7 +123,7 @@ public class RobotContainer {
         .onTrue(
             Commands.runOnce(
                 () -> {
-                  shootSpeed -= 0.1;
+                  shootSpeed -= 0.2;
                   if (shootSpeed < 0.2) {
                     shootSpeed = 0;
                   }
@@ -182,41 +177,43 @@ public class RobotContainer {
     driverController.back().onTrue(drivetrain.runOnce(drivetrain::seedFieldCentric));
 
     // setpoints
-    operatorController.a().onTrue(
-        Commands.runOnce(
-            () -> {
-                elevatorLevel = 0;
-            })
-    );
-    operatorController.x().onTrue(
-        Commands.runOnce(
-            () -> {
-                elevatorLevel--;
-                if (elevatorLevel < 0) {
+    operatorController
+        .a()
+        .onTrue(
+            Commands.runOnce(
+                () -> {
+                  elevatorLevel = 0;
+                }));
+    operatorController
+        .x()
+        .onTrue(
+            Commands.runOnce(
+                () -> {
+                  elevatorLevel--;
+                  if (elevatorLevel < 0) {
                     elevatorLevel = 0;
-                }
-            })
-    );
-    operatorController.y().onTrue(
-        Commands.runOnce(
-            () -> {
-                elevatorLevel++;
+                  }
+                }));
+    operatorController
+        .y()
+        .onTrue(
+            Commands.runOnce(
+                () -> {
+                  elevatorLevel++;
 
-                if (elevatorLevel > 4) {
+                  if (elevatorLevel > 4) {
                     elevatorLevel = 4;
-                }
-            })
-    );
+                  }
+                }));
     // operatorController.a().onTrue(new changeSetpoint(m_elevator, 2)); // to top
     // operatorController
     //     .x()
-    //     .onTrue(new changeSetpoint(m_elevator, 1)); // to middle, might need to change number  //bleh *****************
+    //     .onTrue(new changeSetpoint(m_elevator, 1)); // to middle, might need to change number
+    // //bleh *****************
     // operatorController
     //     .y()
     //     .onTrue(new changeSetpoint(m_elevator, 0)); // to bottom, might need to change number
-    operatorController
-        .b()
-        .onTrue(new manualToggly(m_elevator));
+    operatorController.b().onTrue(new manualToggly(m_elevator));
 
     drivetrain.registerTelemetry(logger::telemeterize);
   }
