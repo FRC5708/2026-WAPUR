@@ -8,6 +8,7 @@ package frc.robot.subsystems;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import edu.wpi.first.epilogue.Logged;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 import java.util.function.DoubleSupplier;
@@ -27,6 +28,11 @@ public class Shooter extends SubsystemBase {
 
   public Shooter(DoubleSupplier supplier) {
     speedSupplier = supplier;
+  }
+
+  public void periodic() {
+    double percentPower = ((speedSupplier.getAsDouble() - 0.4) / 0.4) * 75 + 25;
+    SmartDashboard.putString("Pickleball Speed", percentPower + "% Power");
   }
 
   public void run(boolean stop) {

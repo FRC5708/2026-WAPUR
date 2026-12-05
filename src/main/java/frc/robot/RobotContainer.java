@@ -91,7 +91,7 @@ public class RobotContainer {
     SmartDashboard.putData("Auto Chooser", autoChooser);
     
     double percentPower = ((shootSpeed - 0.4) / 0.4) * 75 + 25;
-    SmartDashboard.putString( "Pickleball Speed", percentPower + "% Power");
+    SmartDashboard.putString("Pickleball Speed", percentPower + "% Power");
 
 
     configureBindings();
