@@ -9,13 +9,14 @@ import frc.robot.subsystems.Shooter;
 
 public class ShootDaBest extends Command {
   private final Shooter m_shooter;
-  private final boolean shouldShoot;
+  //private final boolean shouldShoot;
+  private double m_startTime;
 
   // private final boolean speed;
   /** Creates a new runBallLoader. */
-  public ShootDaBest(Shooter shooter, boolean bleh) {
+  public ShootDaBest(Shooter shooter) {
     m_shooter = shooter;
-    shouldShoot = bleh;
+    //shouldShoot = bleh;
     // speed = isOutake ? Constants.outtakeSpeed : -Constants.intakeSpeed;
     // Use addRequirements() here to declare subsystem dependencies.
 
@@ -24,25 +25,28 @@ public class ShootDaBest extends Command {
 
   // Called when the command is initially scheduled.
   @Override
-  public void initialize() {}
+  public void initialize() {
+    m_startTime = System.currentTimeMillis();
+  }
 
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
     // m_shooter.run(false);
-    // m_shooter.runCustomSpeed(shootspeed);
-    m_shooter.setRunAutonShooter(shouldShoot);
+    m_shooter.runCustomSpeed(0.8);
+    //System.out.println("hi");
+    //m_shooter.setRunAutonShooter(shouldShoot);
   }
 
   // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
-    // m_shooter.runCustomSpeed(shootspeed);
+    m_shooter.runCustomSpeed(0);
   }
 
   // Returns true when the command should end.
   @Override
   public boolean isFinished() {
-    return true;
+    return System.currentTimeMillis() - m_startTime > 5000;
   }
 }
