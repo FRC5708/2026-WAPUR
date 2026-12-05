@@ -13,6 +13,7 @@ import com.ctre.phoenix6.swerve.SwerveRequest;
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
 import com.pathplanner.lib.commands.FollowPathCommand;
+
 import edu.wpi.first.epilogue.Logged;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -23,9 +24,6 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
 import frc.robot.commands.CreepMode;
 import frc.robot.commands.Intake;
-// import frc.robot.commands.ZeroEncoders;
-// import frc.robot.commands.changeSetpoint;
-import frc.robot.commands.auton.ShootDaBest;
 // import frc.robot.commands.auton.ShootWiggleKill;
 // import frc.robot.commands.manualToggly;
 import frc.robot.commands.elevatorDown;
@@ -35,6 +33,9 @@ import frc.robot.commands.runBallIndexBack;
 import frc.robot.commands.runBallLoader;
 import frc.robot.commands.runBallShooter;
 import frc.robot.commands.travelToSetpoint;
+// import frc.robot.commands.ZeroEncoders;
+// import frc.robot.commands.changeSetpoint;
+import frc.robot.commands.auton.ShootDaBest;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.BallLoader;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
@@ -88,9 +89,13 @@ public class RobotContainer {
     // drivetrain.
     autoChooser = AutoBuilder.buildAutoChooser("Tests");
     SmartDashboard.putData("Auto Chooser", autoChooser);
-    SmartDashboard.putNumber("Pickleball Speed", shootSpeed * 100);
-    configureBindings();
+    
+    double percentPower = ((shootSpeed - 0.4) / 0.4) * 75 + 25;
+    SmartDashboard.putString( "Pickleball Speed", percentPower + "% Power");
 
+
+    configureBindings();
+    
     // Warmup PathPlanner to avoid Java pauses     comment was copied from example code for
     // pathplanner
     CommandScheduler.getInstance().schedule(FollowPathCommand.warmupCommand());
