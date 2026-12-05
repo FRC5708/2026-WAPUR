@@ -90,8 +90,8 @@ public class RobotContainer {
     autoChooser = AutoBuilder.buildAutoChooser("Tests");
     SmartDashboard.putData("Auto Chooser", autoChooser);
     
-    double percentPower = ((shootSpeed - 0.4) / 0.4) * 75 + 25;
-    SmartDashboard.putString("Pickleball Speed", percentPower + "% Power");
+    // double percentPower = ((shootSpeed - 0.4) / 0.4) * 75 + 25;
+    // SmartDashboard.putString("Pickleball Speed", percentPower + "% Power");
 
 
     configureBindings();
@@ -119,8 +119,8 @@ public class RobotContainer {
             Commands.runOnce(
                 () -> {
                   shootSpeed += 0.2;
-                  if (shootSpeed > 1.8) {
-                    shootSpeed = 1;
+                  if (shootSpeed > 0.8) {
+                    shootSpeed = 0.8;
                   }
                 }));
     operatorController
@@ -130,7 +130,7 @@ public class RobotContainer {
                 () -> {
                   shootSpeed -= 0.2;
                   if (shootSpeed < 0.2) {
-                    shootSpeed = 0;
+                    shootSpeed = 0.2;
                   }
                 }));
 
