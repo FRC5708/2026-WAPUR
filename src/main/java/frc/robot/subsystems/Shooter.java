@@ -25,9 +25,9 @@ public class Shooter extends SubsystemBase {
   private int time = 0; // goes up once every 20 ms
 
   private DoubleSupplier speedSupplier;
-  private boolean runAutonShooter = false;
-  private boolean runAutonShooterPrevious = false;
-  private double autonShooterSpeed = 0.8;
+  // private boolean runAutonShooter = false;
+  // private boolean runAutonShooterPrevious = false;
+  // private double autonShooterSpeed = 0.8;
 
   public Shooter(DoubleSupplier supplier) {
     speedSupplier = supplier;
@@ -38,15 +38,15 @@ public class Shooter extends SubsystemBase {
     double percentPower = speedSupplier.getAsDouble() * 100; 
     SmartDashboard.putString("Pickleball Speed", percentPower + "% Power");
 
-    if (!runAutonShooter && (runAutonShooter != runAutonShooterPrevious)) {
-      runCustomSpeed(0);
-    }
-    else {
-      if (runAutonShooter) {
-        runCustomSpeed(autonShooterSpeed);
-      }
-    }
-    runAutonShooterPrevious = runAutonShooter;
+    // if (!runAutonShooter && (runAutonShooter != runAutonShooterPrevious)) {
+    //   runCustomSpeed(0);
+    // }
+    // else {
+    //   if (runAutonShooter) {
+    //     runCustomSpeed(autonShooterSpeed);
+    //   }
+    // }
+    // runAutonShooterPrevious = runAutonShooter;
   }
 
   public void run(boolean stop) {
@@ -81,7 +81,9 @@ public class Shooter extends SubsystemBase {
       }
     }
 
-    if (speed == 0d) {
+    if (speed == 0) {
+      indexer.set(0);
+      shouldIndex = false;
       time = 0;
     }
   }
@@ -94,5 +96,5 @@ public class Shooter extends SubsystemBase {
     }
   }
 
-  public void setRunAutonShooter(boolean a) { runAutonShooter = a;}
+  // public void setRunAutonShooter(boolean a) { runAutonShooter = a;}
 }
