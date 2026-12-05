@@ -4,6 +4,7 @@
 
 package frc.robot;
 
+import static edu.wpi.first.units.Units.FeetPerSecond;
 import static edu.wpi.first.units.Units.MetersPerSecond;
 import static edu.wpi.first.units.Units.RadiansPerSecond;
 import static edu.wpi.first.units.Units.RotationsPerSecond;
@@ -52,7 +53,7 @@ public class RobotContainer {
   private int elevatorLevel = 0;
 
   private double shootSpeed = Constants.Shooter.defaultShooterSpeed;
-  private double MaxSpeed = MetersPerSecond.of(5.0).in(MetersPerSecond);
+  private double MaxSpeed = FeetPerSecond.of(5.0).in(MetersPerSecond);
   //   1.0 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top
   // speed
   private double MaxAngularRate =
