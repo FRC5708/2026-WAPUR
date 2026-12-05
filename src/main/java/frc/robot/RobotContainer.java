@@ -53,13 +53,15 @@ public class RobotContainer {
   private int elevatorLevel = 0;
 
   private double shootSpeed = Constants.Shooter.defaultShooterSpeed;
-  private double MaxSpeed = FeetPerSecond.of(5.0).in(MetersPerSecond);
+  private double MaxSpeed = 
+   1.524 * 2;
+  //  FeetPerSecond.of(5.0).in(MetersPerSecond);
   //   1.0 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top
   // speed
   private double MaxAngularRate =
       RotationsPerSecond.of(0.75)
           .in(RadiansPerSecond); // 3/4 of a rotation per second max angular velocity
-  // daph sucks ruby is the best
+  // daph sucks ruby is the best //really important to code integrity, don't delete
   /* Setting up bindings for necessary control of the swerve drive platform */
   private final SwerveRequest.FieldCentric drive =
       new SwerveRequest.FieldCentric()

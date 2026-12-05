@@ -16,12 +16,12 @@
     },
     {
       "anchor": {
-        "x": 3.8224216867469876,
-        "y": 7.400734939759036
+        "x": 6.743238231098432,
+        "y": 7.314950071326677
       },
       "prevControl": {
-        "x": 3.0634828994115555,
-        "y": 7.402284104217777
+        "x": 5.824593437945793,
+        "y": 7.302011412268188
       },
       "nextControl": null,
       "isLocked": false,
@@ -42,13 +42,13 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": -179.98814169366992
+    "rotation": 0.8425242607403592
   },
   "reversed": false,
   "folder": "Left",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": -179.9806400482066
+    "rotation": 0.0
   },
   "useDefaultConstraints": true
 }

@@ -27,7 +27,7 @@ public class Shooter extends SubsystemBase {
   private DoubleSupplier speedSupplier;
   private boolean runAutonShooter = false;
   private boolean runAutonShooterPrevious = false;
-  private double autonShooterSpeed = 0.6;
+  private double autonShooterSpeed = 0.8;
 
   public Shooter(DoubleSupplier supplier) {
     speedSupplier = supplier;

@@ -7,19 +7,25 @@
         {
           "type": "path",
           "data": {
-            "pathName": "WStartLeft"
+            "pathName": "WMidStart"
           }
         },
         {
-          "type": "path",
+          "type": "named",
           "data": {
-            "pathName": "WEndLeft"
+            "name": "ShootDaBest"
           }
         },
         {
-          "type": "path",
+          "type": "wait",
           "data": {
-            "pathName": "WLeftWiggle"
+            "waitTime": 5.0
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "ShootWiggleKill"
           }
         }
       ]

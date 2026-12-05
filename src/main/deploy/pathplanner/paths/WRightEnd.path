@@ -3,37 +3,32 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.6585060240963854,
-        "y": 0.6036987951807224
+        "x": 6.833808844507845,
+        "y": 0.7291726105563499
       },
       "prevControl": null,
       "nextControl": {
-        "x": 3.6585060240909333,
-        "y": 2.4832650602369095
+        "x": 6.833808844502394,
+        "y": 2.608738875612538
       },
       "isLocked": false,
       "linkedName": "Wforwardright"
     },
     {
       "anchor": {
-        "x": 3.6585060240963854,
-        "y": 3.3684096385542173
+        "x": 5.798716119828815,
+        "y": 0.7550499286733237
       },
       "prevControl": {
-        "x": 3.6585060240963854,
-        "y": 1.5106987951807231
+        "x": 5.798716119828815,
+        "y": -1.1026609147001705
       },
       "nextControl": null,
       "isLocked": false,
       "linkedName": "Wrightend"
     }
   ],
-  "rotationTargets": [
-    {
-      "waypointRelativePos": 0.8356846473029048,
-      "rotationDegrees": 180.0
-    }
-  ],
+  "rotationTargets": [],
   "constraintZones": [],
   "pointTowardsZones": [],
   "eventMarkers": [],
@@ -53,7 +48,7 @@
   "folder": "Right",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 180.0
+    "rotation": 0.0
   },
   "useDefaultConstraints": true
 }

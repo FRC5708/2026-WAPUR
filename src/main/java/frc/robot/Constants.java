@@ -21,8 +21,8 @@ public final class Constants {
   }
 
   public static class DriveConstants {
-    public static final double slowSpeed = 0.1;
-    public static final double fastSpeed = 0.5;
+    public static final double slowSpeed = 0.5;
+    public static final double fastSpeed = 1.0;
   }
 
   public static class Shooter {
