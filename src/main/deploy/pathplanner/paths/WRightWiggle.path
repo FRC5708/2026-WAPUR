@@ -8,8 +8,8 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 3.3743855421686737,
-        "y": 4.8764337349397575
+        "x": 3.650898716119829,
+        "y": 5.619985734664765
       },
       "isLocked": false,
       "linkedName": "Wrightend"
@@ -20,36 +20,15 @@
         "y": 3.3684096385542173
       },
       "prevControl": {
-        "x": 3.6038674698732516,
-        "y": 2.1445060240897207
+        "x": 3.7026533523537797,
+        "y": 1.1820256776034253
       },
       "nextControl": null,
       "isLocked": false,
       "linkedName": "Wrightend"
     }
   ],
-  "rotationTargets": [
-    {
-      "waypointRelativePos": 0.20165975103735034,
-      "rotationDegrees": 5.126780567472157
-    },
-    {
-      "waypointRelativePos": 0.40248962655602133,
-      "rotationDegrees": 6.863578953425559
-    },
-    {
-      "waypointRelativePos": 0.6016597510373368,
-      "rotationDegrees": 1.8824346563951715
-    },
-    {
-      "waypointRelativePos": 0.7975103734439772,
-      "rotationDegrees": 11.928910757203585
-    },
-    {
-      "waypointRelativePos": 0.9518672199170092,
-      "rotationDegrees": 4.439504661848654
-    }
-  ],
+  "rotationTargets": [],
   "constraintZones": [],
   "pointTowardsZones": [],
   "eventMarkers": [

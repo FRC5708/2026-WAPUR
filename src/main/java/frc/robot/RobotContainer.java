@@ -84,8 +84,8 @@ public class RobotContainer {
     m_ShootBall = new Shooter(() -> shootSpeed);
     m_BallLoader = new BallLoader();
 
-    NamedCommands.registerCommand("ShootDaBest", new ShootDaBest(m_ShootBall, 0.8));
-    NamedCommands.registerCommand("ShootWiggleKill", new ShootDaBest(m_ShootBall, 0));
+    NamedCommands.registerCommand("ShootDaBest", new ShootDaBest(m_ShootBall, true));
+    NamedCommands.registerCommand("ShootWiggleKill", new ShootDaBest(m_ShootBall, false));
     // drivetrain.
     autoChooser = AutoBuilder.buildAutoChooser("Tests");
     SmartDashboard.putData("Auto Chooser", autoChooser);

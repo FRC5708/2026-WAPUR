@@ -8,8 +8,8 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 3.8997262774349895,
-        "y": 6.9308433734939765
+        "x": 3.8320399429386587,
+        "y": 8.194778887303851
       },
       "isLocked": false,
       "linkedName": "Wleftend"
@@ -20,36 +20,15 @@
         "y": 5.564879518072289
       },
       "prevControl": {
-        "x": 3.5718949521337846,
-        "y": 4.187987951807229
+        "x": 3.8579172610556345,
+        "y": 3.2780884450784593
       },
       "nextControl": null,
       "isLocked": false,
       "linkedName": "Wleftend"
     }
   ],
-  "rotationTargets": [
-    {
-      "waypointRelativePos": 0.20497925311203738,
-      "rotationDegrees": -7.463281548640133
-    },
-    {
-      "waypointRelativePos": 0.3991701244813252,
-      "rotationDegrees": -0.6444754247393063
-    },
-    {
-      "waypointRelativePos": 0.6016597510373402,
-      "rotationDegrees": -8.35911488358425
-    },
-    {
-      "waypointRelativePos": 0.7991701244813243,
-      "rotationDegrees": -2.6855344301627895
-    },
-    {
-      "waypointRelativePos": 0.8423236514522839,
-      "rotationDegrees": 7.4593935974814425
-    }
-  ],
+  "rotationTargets": [],
   "constraintZones": [],
   "pointTowardsZones": [],
   "eventMarkers": [
@@ -86,13 +65,13 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": -7.305759533310739
+    "rotation": -1.068082050862357
   },
   "reversed": false,
   "folder": "Left",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": -7.305759533310739
+    "rotation": -1.068082050862357
   },
   "useDefaultConstraints": true
 }

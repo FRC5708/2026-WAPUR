@@ -159,7 +159,8 @@ public class ElevatorSubsystem extends SubsystemBase {
   }
 
   public void elevatorHold() {
-    // setSpeed(0.02);
+    // System.out.println("blehhhhhhhh");
+    setSpeed(-0.03);
   }
 
   public void elevatorStop() {
@@ -241,15 +242,15 @@ public class ElevatorSubsystem extends SubsystemBase {
     SmartDashboard.putNumber("Height", getPosition());
     // SmartDashboard.putNumber("encoder position Motor 2", getPositionEncoder2());
     if (!manualMode) {
-      System.out.println("in non manual mode");
+      // System.out.println("in non manual mode");
       if (!coralBlockingElevator) {
         // if (!upperBound.get()) { // not touching upper bound
         setSpeed(-speed);
         // }
       }
     } else {
-      // elevatorHold();
-      elevatorStop();
+      elevatorHold();
+      // elevatorStop();
     }
     SmartDashboard.putNumber("Elevator Speed", speed);
     SmartDashboard.putNumber("PID position", getPosition());

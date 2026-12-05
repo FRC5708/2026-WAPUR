@@ -31,24 +31,12 @@
   "rotationTargets": [
     {
       "waypointRelativePos": 0.4755186721991746,
-      "rotationDegrees": 177.17889891402106
+      "rotationDegrees": 177.1788989140211
     }
   ],
   "constraintZones": [],
   "pointTowardsZones": [],
-  "eventMarkers": [
-    {
-      "name": "ShootDaBest",
-      "waypointRelativePos": 0.9816377171215855,
-      "endWaypointRelativePos": null,
-      "command": {
-        "type": "named",
-        "data": {
-          "name": "ShootDaBest"
-        }
-      }
-    }
-  ],
+  "eventMarkers": [],
   "globalConstraints": {
     "maxVelocity": 3.0,
     "maxAcceleration": 3.0,
@@ -59,7 +47,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": -7.305759533310739
+    "rotation": -1.068082050862357
   },
   "reversed": false,
   "folder": "Left",
